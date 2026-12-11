@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AYAT CLUB — نادي آيات للقرآن الكريم | UNIPRO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ayat-night: #05261e;
+      --ayat-emerald: #0b4f3c;
+      --ayat-jade: #157358;
+      --ayat-gold: #d4a84f;
+      --ayat-gold-light: #f2d58d;
+      --ayat-cream: #fcfaf2;
+      --ayat-paper: #f2efe4;
+      --ayat-border: #dfd6be;
+      --ayat-ink: #0a221b;
+      --ayat-muted: #475e56;
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --shadow-card: 0 12px 30px rgba(5, 38, 30, 0.08);
+      --shadow-elevated: 0 22px 54px rgba(5, 38, 30, 0.16);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --transition: all 0.3s var(--ease);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--ayat-paper);
+      color: var(--ayat-ink);
+      line-height: 1.75;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(212, 168, 79, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 88% 20%, rgba(11, 79, 60, 0.08) 0%, transparent 40%);
+    }
+
+    body[dir="ltr"] {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(5, 38, 30, 0.93);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(242, 213, 141, 0.28);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 22px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--ayat-cream);
+      border: 2px solid var(--ayat-gold);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .nav-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 1.14rem;
+      letter-spacing: 0.7px;
+      color: var(--ayat-gold-light);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: rgba(252, 250, 242, 0.85);
+      font-weight: 700;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-menu a {
+      color: var(--ayat-cream);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      transition: var(--transition);
+    }
+
+    .nav-menu a:hover {
+      background: rgba(242, 213, 141, 0.14);
+      color: var(--ayat-gold-light);
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(242, 213, 141, 0.4);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ayat-cream);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--ayat-gold-light), var(--ayat-gold));
+      color: var(--ayat-night);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 82% 22%, rgba(212, 168, 79, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 15% 84%, rgba(21, 115, 88, 0.34) 0%, transparent 46%),
+        linear-gradient(135deg, var(--ayat-night) 0%, var(--ayat-emerald) 60%, #0e634b 100%);
+      color: var(--ayat-cream);
+      padding: 74px 0 82px;
+      overflow: hidden;
+      border-bottom: 3px solid var(--ayat-gold);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .light-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(242, 213, 141, 0.13);
+      border: 1px solid rgba(242, 213, 141, 0.42);
+      color: var(--ayat-gold-light);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .light-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ayat-gold-light);
+      animation: pulseGoldAyat 1.8s infinite;
+    }
+
+    @keyframes pulseGoldAyat {
+      0% { box-shadow: 0 0 0 0 rgba(242, 213, 141, 0.72); }
+      70% { box-shadow: 0 0 0 11px rgba(242, 213, 141, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(242, 213, 141, 0); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4.4vw, 3.45rem);
+      font-weight: 900;
+      line-height: 1.18;
+      margin-bottom: 16px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--ayat-gold-light), var(--ayat-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.04rem;
+      color: rgba(252, 250, 242, 0.9);
+      max-width: 590px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--ayat-gold-light), var(--ayat-gold));
+      color: var(--ayat-night);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 0.96rem;
+      padding: 13px 26px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(212, 168, 79, 0.34);
+      transition: var(--transition);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(242, 213, 141, 0.45);
+    }
+
+    .btn-outline-gold {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ayat-cream);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(242, 213, 141, 0.42);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(242, 213, 141, 0.14);
+      border-color: var(--ayat-gold-light);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 550px;
+    }
+
+    .metric {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(242, 213, 141, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 13px 12px;
+      text-align: center;
+    }
+
+    .metric-num {
+      font-size: 1.48rem;
+      font-weight: 900;
+      color: var(--ayat-gold-light);
+      line-height: 1.2;
+    }
+
+    .metric-lbl {
+      font-size: 0.78rem;
+      color: rgba(252, 250, 242, 0.85);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    /* Emblem Showcase Card */
+    .emblem-stage {
+      background: var(--ayat-cream);
+      color: var(--ayat-ink);
+      border: 2px solid var(--ayat-gold);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.35);
+    }
+
+    .ayat-logo-frame {
+      width: 178px;
+      height: 178px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--ayat-gold);
+      box-shadow: 0 12px 28px rgba(11, 79, 60, 0.18);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .emblem-stage:hover .ayat-logo-frame {
+      transform: scale(1.03);
+    }
+
+    .ayat-logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stage-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--ayat-emerald);
+      margin-bottom: 6px;
+    }
+
+    .stage-copy {
+      font-size: 0.9rem;
+      color: var(--ayat-muted);
+      margin-bottom: 18px;
+    }
+
+    .ayat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .ayat-pills span {
+      background: var(--ayat-paper);
+      border: 1px solid var(--ayat-border);
+      color: var(--ayat-emerald);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 74px 0;
+    }
+
+    .sec-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 44px;
+    }
+
+    .sec-kicker {
+      display: inline-block;
+      background: rgba(11, 79, 60, 0.1);
+      color: var(--ayat-emerald);
+      border: 1px solid rgba(11, 79, 60, 0.24);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 5px 15px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-size: clamp(1.88rem, 3.3vw, 2.55rem);
+      font-weight: 900;
+      color: var(--ayat-emerald);
+      line-height: 1.24;
+      margin-bottom: 10px;
+    }
+
+    .sec-desc {
+      color: var(--ayat-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Pillars Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .pillar-card {
+      background: var(--ayat-cream);
+      border: 1.5px solid var(--ayat-border);
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pillar-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--ayat-emerald), var(--ayat-gold));
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--ayat-gold);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .pillar-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--ayat-emerald), var(--ayat-jade));
+      color: var(--ayat-gold-light);
+      font-weight: 900;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .pillar-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--ayat-emerald);
+      margin-bottom: 8px;
+    }
+
+    .pillar-desc {
+      font-size: 0.92rem;
+      color: var(--ayat-muted);
+    }
+
+    /* Join Form */
+    .join-section {
+      background: linear-gradient(180deg, rgba(212, 168, 79, 0.07), rgba(11, 79, 60, 0.06));
+      border-top: 1px solid var(--ayat-border);
+    }
+
+    .form-card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--ayat-cream);
+      border: 2px solid var(--ayat-gold);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ayat-emerald);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #d2c6a8;
+      background: #ffffff;
+      color: var(--ayat-ink);
+      font-family: inherit;
+      font-size: 0.94rem;
+      transition: var(--transition);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--ayat-emerald);
+      box-shadow: 0 0 0 3px rgba(11, 79, 60, 0.14);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ayat-gold-light);
+      background: linear-gradient(135deg, var(--ayat-night), var(--ayat-jade));
+      color: var(--ayat-cream);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .status-msg.ok {
+      display: block;
+      background: #eefaf5;
+      border: 1.5px solid var(--ayat-emerald);
+      color: var(--ayat-night);
+    }
+
+    .status-msg.err {
+      display: block;
+      background: #fef2f2;
+      border: 1.5px solid #dc2626;
+      color: #991b1b;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--ayat-night);
+      color: var(--ayat-cream);
+      border-top: 3px solid var(--ayat-gold);
+      padding: 32px 0;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--ayat-gold-light);
+      margin-bottom: 6px;
+    }
+
+    .footer-copy {
+      font-size: 0.84rem;
+      color: rgba(252, 250, 242, 0.76);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav-menu {
+        display: none;
+      }
+      .metrics,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-card {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body dir="rtl">
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="nav-logo-wrap">
+          <img id="navAyatLogo" alt="AYAT Club Logo" />
+        </div>
+        <div>
+          <div class="brand-title">AYAT CLUB</div>
+          <div class="brand-sub" data-i18n="brandSub">نادي آيات للقرآن الكريم — UNIPRO</div>
+        </div>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-menu">
+          <a href="#pillars" data-i18n="navPillars">محاور النادي</a>
+          <a href="#join" data-i18n="navJoin">انضم إلى آيات</a>
+        </nav>
+
+        <div class="lang-pill">
+          <button type="button" id="btn-ar" class="lang-btn active" onclick="setLang('ar')">AR</button>
+          <button type="button" id="btn-fr" class="lang-btn" onclick="setLang('fr')">FR</button>
+          <button type="button" id="btn-en" class="lang-btn" onclick="setLang('en')">ENG</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="light-pill">
+          <span class="light-dot"></span>
+          <span data-i18n="heroBadge">أحد الأندية الخمسة التابعة للنادي السمعي البصري UNIPRO</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n="heroTitle">
+          نُرتّل، نتدبّر، ونصنع <span>أثر القرآن</span> في الوسط الجامعي
+        </h1>
+
+        <p class="hero-desc" data-i18n="heroDesc">
+          نادي آيات للقرآن الكريم هو واحة طلابية للعناية بكتاب الله تلاوةً وتجويداً وحفظاً وتدبراً، وتنظيم المبادرات والمسابقات القرآنية داخل الجامعة.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#join" class="btn-gold" data-i18n="ctaJoin">انضم إلى نادي آيات</a>
+          <a href="#" id="backUniproBtn" class="btn-outline-gold" data-i18n="ctaBack">العودة إلى بوابة UNIPRO</a>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-num">TILAWA</div>
+            <div class="metric-lbl" data-i18n="m1">تلاوة وتجويد</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">HIFDH</div>
+            <div class="metric-lbl" data-i18n="m2">حفظ ومراجعة</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">EVENTS</div>
+            <div class="metric-lbl" data-i18n="m3">مسابقات ولقاءات</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="emblem-stage">
+        <div class="ayat-logo-frame">
+          <img id="heroAyatLogo" alt="شعار نادي آيات للقرآن الكريم" />
+        </div>
+        <div class="stage-title" data-i18n="stageTitle">نادي آيات للقرآن الكريم</div>
+        <p class="stage-copy" data-i18n="stageCopy">
+          نجمع بين حسن الأداء والسكينة والروح الجماعية لإحياء المجالس والمسابقات القرآنية بين طلبة الجامعة.
+        </p>
+        <div class="ayat-pills">
+          <span>Holy Quran</span>
+          <span>Tajweed</span>
+          <span>Recitation</span>
+          <span>Contests</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillars -->
+  <section id="pillars" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker" data-i18n="pillarsKicker">رسالة نادي آيات</span>
+        <h2 class="sec-title" data-i18n="pillarsTitle">محاور الأنشطة داخل النادي</h2>
+        <p class="sec-desc" data-i18n="pillarsDesc">
+          برامج طلابية هادفة ترتقي بالتلاوة، الحفظ، التدبر، والمبادرات الثقافية القرآنية.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card reveal">
+          <div class="pillar-num">01</div>
+          <h3 class="pillar-title" data-i18n="p1Title">التلاوة وأحكام التجويد</h3>
+          <p class="pillar-desc" data-i18n="p1Desc">
+            تحسين الأداء الصوتي وضبط مخارج الحروف وأحكام التلاوة في أجواء ميسّرة ومحفّزة.
+          </p>
+        </article>
+
+        <article class="pillar-card reveal">
+          <div class="pillar-num">02</div>
+          <h3 class="pillar-title" data-i18n="p2Title">حلقات الحفظ والمراجعة</h3>
+          <p class="pillar-desc" data-i18n="p2Desc">
+            متابعة منتظمة وتعاون بين الطلبة لتثبيت الحفظ والمراجعة المستمرة بروح الأخوة.
+          </p>
+        </article>
+
+        <article class="pillar-card reveal">
+          <div class="pillar-num">03</div>
+          <h3 class="pillar-title" data-i18n="p3Title">المسابقات واللقاءات القرآنية</h3>
+          <p class="pillar-desc" data-i18n="p3Desc">
+            تنظيم المسابقات الطلابية والفعاليات المباركة التي تبرز مواهب القراء والحفاظ في الجامعة.
+          </p>
+        </article>
+
+        <article class="pillar-card reveal">
+          <div class="pillar-num">04</div>
+          <h3 class="pillar-title" data-i18n="p4Title">التدبر والقيم القرآنية</h3>
+          <p class="pillar-desc" data-i18n="p4Desc">
+            ربط معاني الآيات بالسلوك والعمل الجامعي الإيجابي وبناء بيئة طلابية متماسكة.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join Form -->
+  <section id="join" class="section join-section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker" data-i18n="joinKicker">مرحباً بك في نادي آيات</span>
+        <h2 class="sec-title" data-i18n="joinTitle">استمارة الانضمام إلى AYAT Club</h2>
+        <p class="sec-desc" data-i18n="joinDesc">
+          سجّل بياناتك واختر المسار الذي ترغب في المشاركة فيه داخل النادي.
+        </p>
+      </div>
+
+      <div class="form-card reveal">
+        <form id="ayatForm" onsubmit="submitAyatForm(event)" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="yName" data-i18n="fName">الاسم الكامل *</label>
+              <input type="text" id="yName" required placeholder="أدخل اسمك الكامل" />
+            </div>
+
+            <div class="field">
+              <label for="yContact" data-i18n="fContact">البريد الإلكتروني أو رقم الهاتف *</label>
+              <input type="text" id="yContact" required placeholder="example@email.com أو 05xxxxxxxx" />
+            </div>
+
+            <div class="field">
+              <label for="yDept" data-i18n="fDept">الكلية / التخصص *</label>
+              <input type="text" id="yDept" required placeholder="أدخل كليتك أو تخصصك" />
+            </div>
+
+            <div class="field">
+              <label for="yTrack" data-i18n="fTrack">المسار المفضل في نادي آيات *</label>
+              <select id="yTrack" required>
+                <option value="Tilawa & Tajweed">التلاوة والتجويد</option>
+                <option value="Hifdh & Memorization">الحفظ والمراجعة</option>
+                <option value="Quranic Contests & Events">المسابقات والأنشطة القرآنية</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <button type="submit" id="ySubmit" class="submit-btn" data-i18n="fBtn">إرسال طلب الانضمام إلى نادي آيات</button>
+            </div>
+          </div>
+
+          <div id="yStatus" class="status-msg" role="alert"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">AYAT CLUB — نادي آيات للقرآن الكريم | UNIPRO</div>
+      <div class="footer-copy">© 2026 AYAT Club — UNIPRO Audiovisual Club</div>
+    </div>
+  </footer>
+
+  <script>
+    const WEB3FORMS_KEY = "cc914733-643a-446d-9854-2f060d01ac73";
+    const UNIPRO_MAIN_URL = "https://ouail-gh313.github.io/";
+
+    // ضع هنا مسار أو رابط صورة شعار نادي آيات (مثلاً "./ayat-logo.jpg" بعد وضع الصورة بجانب index.html)
+    const AYAT_LOGO_SRC = "./ayat-logo.jpg";
+
+    const fallbackSvgLogo = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+        <circle cx="120" cy="120" r="116" fill="#fcfaf2" stroke="#d4a84f" stroke-width="6"/>
+        <polygon points="120,38 142,60 174,60 174,92 196,114 174,136 174,168 142,168 120,190 98,168 66,168 66,136 44,114 66,92 66,60 98,60" fill="none" stroke="#0b4f3c" stroke-width="4"/>
+        <text x="120" y="122" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-weight="900" font-size="34" fill="#0b4f3c">آيات</text>
+        <text x="120" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="2" fill="#9c7222">AYAT CLUB</text>
+      </svg>
+    `);
+
+    ["navAyatLogo", "heroAyatLogo"].forEach((id) => {
+      const img = document.getElementById(id);
+      if (!img) return;
+      img.src = AYAT_LOGO_SRC;
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = fallbackSvgLogo;
+      };
+    });
+
+    const backBtn = document.getElementById("backUniproBtn");
+    if (backBtn) backBtn.href = UNIPRO_MAIN_URL;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    const i18n = {
+      ar: {
+        dir: "rtl", lang: "ar",
+        brandSub: "نادي آيات للقرآن الكريم — UNIPRO",
+        navPillars: "محاور النادي", navJoin: "انضم إلى آيات",
+        heroBadge: "أحد الأندية الخمسة التابعة للنادي السمعي البصري UNIPRO",
+        heroTitle: "نُرتّل، نتدبّر، ونصنع <span>أثر القرآن</span> في الوسط الجامعي",
+        heroDesc: "نادي آيات للقرآن الكريم هو واحة طلابية للعناية بكتاب الله تلاوةً وتجويداً وحفظاً وتدبراً، وتنظيم المبادرات والمسابقات القرآنية داخل الجامعة.",
+        ctaJoin: "انضم إلى نادي آيات", ctaBack: "العودة إلى بوابة UNIPRO",
+        m1: "تلاوة وتجويد", m2: "حفظ ومراجعة", m3: "مسابقات ولقاءات",
+        stageTitle: "نادي آيات للقرآن الكريم",
+        stageCopy: "نجمع بين حسن الأداء والسكينة والروح الجماعية لإحياء المجالس والمسابقات القرآنية بين طلبة الجامعة.",
+        pillarsKicker: "رسالة نادي آيات", pillarsTitle: "محاور الأنشطة داخل النادي",
+        pillarsDesc: "برامج طلابية هادفة ترتقي بالتلاوة، الحفظ، التدبر، والمبادرات الثقافية القرآنية.",
+        p1Title: "التلاوة وأحكام التجويد", p1Desc: "تحسين الأداء الصوتي وضبط مخارج الحروف وأحكام التلاوة في أجواء ميسّرة ومحفّزة.",
+        p2Title: "حلقات الحفظ والمراجعة", p2Desc: "متابعة منتظمة وتعاون بين الطلبة لتثبيت الحفظ والمراجعة المستمرة بروح الأخوة.",
+        p3Title: "المسابقات واللقاءات القرآنية", p3Desc: "تنظيم المسابقات الطلابية والفعاليات المباركة التي تبرز مواهب القراء والحفاظ في الجامعة.",
+        p4Title: "التدبر والقيم القرآنية", p4Desc: "ربط معاني الآيات بالسلوك والعمل الجامعي الإيجابي وبناء بيئة طلابية متماسكة.",
+        joinKicker: "مرحباً بك في نادي آيات", joinTitle: "استمارة الانضمام إلى AYAT Club",
+        joinDesc: "سجّل بياناتك واختر المسار الذي ترغب في المشاركة فيه داخل النادي.",
+        fName: "الاسم الكامل *", fContact: "البريد الإلكتروني أو رقم الهاتف *",
+        fDept: "الكلية / التخصص *", fTrack: "المسار المفضل في نادي آيات *",
+        fBtn: "إرسال طلب الانضمام إلى نادي آيات",
+        okMsg: "تم إرسال طلبك للانضمام إلى نادي آيات بنجاح! سنتواصل معك قريباً.",
+        errMsg: "تعذر إرسال الطلب حالياً. تحقق من الاتصال وحاول مجدداً.",
+        reqMsg: "يرجى ملء جميع الحقول المطلوبة."
+      },
+      fr: {
+        dir: "ltr", lang: "fr",
+        brandSub: "Club Ayat du Saint Coran — UNIPRO",
+        navPillars: "Pôles AYAT", navJoin: "Rejoindre AYAT",
+        heroBadge: "L'UN DES CINQ CLUBS AFFILIÉS AU CLUB AUDIOVISUEL UNIPRO",
+        heroTitle: "Réciter, méditer et faire rayonner <span>le Saint Coran</span> sur le campus",
+        heroDesc: "AYAT Club est l'espace étudiant dédié à la récitation, au tajwid, à la mémorisation et aux rencontres coraniques à l'université.",
+        ctaJoin: "Rejoindre AYAT", ctaBack: "Retour au Portail UNIPRO",
+        m1: "Récitation & Tajwid", m2: "Mémorisation", m3: "Concours & Rencontres",
+        stageTitle: "Club Ayat du Saint Coran",
+        stageCopy: "Allier sérénité, belle récitation et esprit fraternel au sein de la communauté universitaire.",
+        pillarsKicker: "MISSION AYAT", pillarsTitle: "Axes d'Activité du Club",
+        pillarsDesc: "Des initiatives étudiantes pour progresser en récitation, mémorisation et valeurs.",
+        p1Title: "Récitation & Tajwid", p1Desc: "Perfectionner la prononciation et les règles de récitation dans un cadre bienveillant.",
+        p2Title: "Cercles de Mémorisation", p2Desc: "Entraide régulière entre étudiants pour consolider la mémorisation et la révision.",
+        p3Title: "Concours & Événements", p3Desc: "Organisation de concours et rencontres mettant en valeur les talents étudiants.",
+        p4Title: "Méditation & Valeurs", p4Desc: "Promouvoir l'éthique, la sérénité et la cohésion sur le campus.",
+        joinKicker: "BIENVENUE À AYAT", joinTitle: "Formulaire d'Adhésion — AYAT Club",
+        joinDesc: "Remplissez vos informations et choisissez le pôle souhaité au sein du club.",
+        fName: "Nom complet *", fContact: "Email ou Téléphone *",
+        fDept: "Faculté / Spécialité *", fTrack: "Pôle souhaité *",
+        fBtn: "Envoyer ma Candidature à AYAT",
+        okMsg: "Votre demande pour AYAT Club a bien été envoyée !",
+        errMsg: "Erreur d'envoi. Veuillez réessayer.",
+        reqMsg: "Veuillez remplir tous les champs obligatoires."
+      },
+      en: {
+        dir: "ltr", lang: "en",
+        brandSub: "Ayat Holy Quran Club — UNIPRO",
+        navPillars: "AYAT Pillars", navJoin: "Join AYAT",
+        heroBadge: "ONE OF FIVE STUDENT CLUBS UNDER UNIPRO AUDIOVISUAL CLUB",
+        heroTitle: "Recite, Reflect, and Inspire With <span>the Holy Quran</span> on Campus",
+        heroDesc: "AYAT Club is a student community dedicated to Quran recitation, tajweed, memorization, reflection, and campus contests.",
+        ctaJoin: "Join AYAT Now", ctaBack: "Back to UNIPRO Portal",
+        m1: "Tilawa & Tajweed", m2: "Memorization", m3: "Contests & Gatherings",
+        stageTitle: "Ayat Holy Quran Club",
+        stageCopy: "Bringing calm focus, thoughtful recitation, and brotherhood to student gatherings.",
+        pillarsKicker: "AT AYAT CLUB", pillarsTitle: "Core Activities & Tracks",
+        pillarsDesc: "Purposeful student initiatives supporting recitation, memorization, and reflection.",
+        p1Title: "Tilawa & Tajweed", p1Desc: "Refining recitation clarity and tajweed rules in a supportive environment.",
+        p2Title: "Memorization Circles", p2Desc: "Steady peer encouragement for consistent memorization and revision.",
+        p3Title: "Contests & Gatherings", p3Desc: "Hosting campus Quran competitions and meaningful community events.",
+        p4Title: "Reflection & Values", p4Desc: "Connecting Quranic meaning with positive character and campus unity.",
+        joinKicker: "WELCOME TO AYAT", joinTitle: "AYAT Club Membership Form",
+        joinDesc: "Fill in your details and choose the track you want to join in AYAT.",
+        fName: "Full Name *", fContact: "Email or Phone *",
+        fDept: "Faculty / Major *", fTrack: "Preferred Track *",
+        fBtn: "Submit Application to AYAT",
+        okMsg: "Your AYAT Club application has been sent! We will reach out soon.",
+        errMsg: "Submission failed. Please check your connection and try again.",
+        reqMsg: "Please fill in all required fields."
+      }
+    };
+
+    let currentLang = "ar";
+
+    function setLang(l) {
+      currentLang = l;
+      const d = i18n[l];
+      document.body.setAttribute("dir", d.dir);
+      document.documentElement.setAttribute("lang", d.lang);
+      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById("btn-" + l).classList.add("active");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.innerHTML = d[k];
+      });
+    }
+
+    async function submitAyatForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById("ySubmit");
+      const status = document.getElementById("yStatus");
+      const d = i18n[currentLang];
+
+      const name = document.getElementById("yName").value.trim();
+      const contact = document.getElementById("yContact").value.trim();
+      const department = document.getElementById("yDept").value.trim();
+      const track = document.getElementById("yTrack").value;
+
+      if (!name || !contact || !department) {
+        status.className = "status-msg err";
+        status.textContent = d.reqMsg;
+        return;
+      }
+
+      btn.disabled = true;
+      status.className = "status-msg";
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: "New AYAT Club Application",
+            from_name: "AYAT Club Portal",
+            club: "AYAT Club",
+            name,
+            contact,
+            department,
+            preferred_track: track
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          status.className = "status-msg ok";
+          status.textContent = d.okMsg;
+          e.target.reset();
+        } else {
+          throw new Error();
+        }
+      } catch {
+        status.className = "status-msg err";
+        status.textContent = d.errMsg;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
